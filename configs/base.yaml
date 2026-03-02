@@ -1,0 +1,25 @@
+data:
+  source: "yfinance"
+  tickers: ["SPY", "TLT", "GLD", "QQQ"]
+  start_date: "2018-01-01"
+  end_date: "2025-01-01"
+  price_field: "Adj Close"
+  max_ffill_days: 5
+  cache_dir: "reports/cache"
+  snapshot_path: null
+
+allocations:
+  methods: ["equal_weight", "min_variance", "risk_parity"]
+  max_weight: 0.6
+  allow_short: false
+  cov_jitter_eps: 1.0e-8
+
+backtest:
+  rebalance_frequency: "monthly"
+  lookback_window: 60
+  min_history_days: 60
+  transaction_cost_bps: 5.0
+  initial_capital: 100000.0
+
+reporting:
+  output_dir: "reports"

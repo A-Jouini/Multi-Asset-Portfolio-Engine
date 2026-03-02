@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-engine"
+version = "0.1.0"
+description = "Multi-asset portfolio engine v1"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<4",
+  "PyYAML>=6.0,<7",
+  "scipy>=1.13,<2",
+  "yfinance>=0.2.52,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0,<9"]
+dashboard = [
+  "plotly>=5.24,<7",
+  "streamlit>=1.42,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["portfolio_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
